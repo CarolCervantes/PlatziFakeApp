@@ -1,0 +1,247 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="component_event" id="s_?V^]ROuQvVy]eh%NX9" x="-550" y="-250">
+    <mutation component_type="Label" is_generic="false" instance_name="EtiquetaVer" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR">EtiquetaVer</field>
+    <statement name="DO">
+      <block type="component_set_get" id="E0-MQj;54kl@Q?T(}mP#">
+        <mutation component_type="Image" set_or_get="set" property_name="Picture" is_generic="false" instance_name="Imagen"></mutation>
+        <field name="COMPONENT_SELECTOR">Imagen</field>
+        <field name="PROP">Picture</field>
+        <value name="VALUE">
+          <block type="component_set_get" id="^DeI1ZPywR8GSBSyxmQa">
+            <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="CampoURLImagen"></mutation>
+            <field name="COMPONENT_SELECTOR">CampoURLImagen</field>
+            <field name="PROP">Text</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="uYDXjv*WFW.U./A1c[)6" x="-530" y="-90">
+    <mutation component_type="Button" is_generic="false" instance_name="BotonAceptar" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR">BotonAceptar</field>
+    <statement name="DO">
+      <block type="component_set_get" id="}?b;?!.2L5j}oq+cj=@-">
+        <mutation component_type="Web" set_or_get="set" property_name="Url" is_generic="false" instance_name="Web1"></mutation>
+        <field name="COMPONENT_SELECTOR">Web1</field>
+        <field name="PROP">Url</field>
+        <value name="VALUE">
+          <block type="text" id="v$-Rwo]}x?{@(OXM#9f5">
+            <field name="TEXT">https://api.escuelajs.co/api/v1/categories/</field>
+          </block>
+        </value>
+        <next>
+          <block type="component_set_get" id="S%X3Z+4UuWhIPuuISWmi">
+            <mutation component_type="Web" set_or_get="set" property_name="RequestHeaders" is_generic="false" instance_name="Web1"></mutation>
+            <field name="COMPONENT_SELECTOR">Web1</field>
+            <field name="PROP">RequestHeaders</field>
+            <value name="VALUE">
+              <block type="dictionaries_create_with" id="C]tjvhGWAIAg}}?[4(yt">
+                <mutation items="1"></mutation>
+                <value name="ADD0">
+                  <block type="pair" id="abMGHh*RbN%$weru.4=B">
+                    <value name="KEY">
+                      <block type="text" id="*foZ}]N|p2TXY:BjQ5$W">
+                        <field name="TEXT">Content-Type</field>
+                      </block>
+                    </value>
+                    <value name="VALUE">
+                      <block type="text" id="=#l2+ueF1cdFDx.Fqktz">
+                        <field name="TEXT">application/json</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="component_method" id="U_k,PbAN8QjpkLP+FYf$">
+                <mutation component_type="Web" method_name="PostText" is_generic="false" instance_name="Web1"></mutation>
+                <field name="COMPONENT_SELECTOR">Web1</field>
+                <value name="ARG0">
+                  <block type="component_method" id="smq^,5GW-D:`6IqO+ex}">
+                    <mutation component_type="Web" method_name="JsonTextDecode" is_generic="false" instance_name="Web1"></mutation>
+                    <field name="COMPONENT_SELECTOR">Web1</field>
+                    <value name="ARG0">
+                      <block type="dictionaries_create_with" id="y91l(,;_9U19n]=s5]}h">
+                        <mutation items="2"></mutation>
+                        <value name="ADD0">
+                          <block type="pair" id="Ni{rYV]kaylcD8:l)J1W">
+                            <value name="KEY">
+                              <block type="text" id="8z8N6FB1=b=${xx:Eq2p">
+                                <field name="TEXT">name</field>
+                              </block>
+                            </value>
+                            <value name="VALUE">
+                              <block type="component_set_get" id="+]-XSl_zxX-!VW6.bBY^">
+                                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="CampoNombre"></mutation>
+                                <field name="COMPONENT_SELECTOR">CampoNombre</field>
+                                <field name="PROP">Text</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="ADD1">
+                          <block type="pair" id="4045h3okAOyw#cp1d?_L">
+                            <value name="KEY">
+                              <block type="text" id="FAp1Cy1*S,@^`|%?oTUN">
+                                <field name="TEXT">image</field>
+                              </block>
+                            </value>
+                            <value name="VALUE">
+                              <block type="component_set_get" id="z{}v5EbZF]ZLA_IJ?A]`">
+                                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="CampoURLImagen"></mutation>
+                                <field name="COMPONENT_SELECTOR">CampoURLImagen</field>
+                                <field name="PROP">Text</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="~_fIovBK!=24Nm-5.g2d" x="-530" y="210">
+    <mutation component_type="Web" is_generic="false" instance_name="Web1" event_name="GotText"></mutation>
+    <field name="COMPONENT_SELECTOR">Web1</field>
+    <statement name="DO">
+      <block type="controls_if" id="9.-0TSx;lmW=N6y7md.5">
+        <mutation else="1"></mutation>
+        <value name="IF0">
+          <block type="lexical_variable_get" id="%k[)?m19|5`gM|`d!NMm">
+            <mutation>
+              <eventparam name="responseCode"></eventparam>
+            </mutation>
+            <field name="VAR">responseCode</field>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="component_method" id="wj:$GRsCkZ1DsAAv0}r-">
+            <mutation component_type="Notifier" method_name="ShowMessageDialog" is_generic="false" instance_name="Notificador"></mutation>
+            <field name="COMPONENT_SELECTOR">Notificador</field>
+            <value name="ARG0">
+              <block type="text" id=".LhV)x;ZJ?)wchbbue*9">
+                <field name="TEXT">Categoria creada con exito</field>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="text" id="Yn9k(2!x:kc!LoCa,84~">
+                <field name="TEXT"></field>
+              </block>
+            </value>
+            <value name="ARG2">
+              <block type="text" id="fxGY?B;rX-?F(k:z*1E-">
+                <field name="TEXT">OK</field>
+              </block>
+            </value>
+            <next>
+              <block type="component_set_get" id=".5#0Nvfi-P|MYe4[tm$V">
+                <mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="CampoNombre"></mutation>
+                <field name="COMPONENT_SELECTOR">CampoNombre</field>
+                <field name="PROP">Text</field>
+                <value name="VALUE">
+                  <block type="text" id="AVNXdfQ,rItbkMJxYF$h">
+                    <field name="TEXT"></field>
+                  </block>
+                </value>
+                <next>
+                  <block type="component_set_get" id="20OnLN++#lJ/k9_%YM=3">
+                    <mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="CampoURLImagen"></mutation>
+                    <field name="COMPONENT_SELECTOR">CampoURLImagen</field>
+                    <field name="PROP">Text</field>
+                    <value name="VALUE">
+                      <block type="text" id="%p{R?}We-ln!seBOme)j">
+                        <field name="TEXT"></field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="component_set_get" id="6*os.~yN3K@wugYG=k%i">
+                        <mutation component_type="Image" set_or_get="set" property_name="Picture" is_generic="false" instance_name="Imagen"></mutation>
+                        <field name="COMPONENT_SELECTOR">Imagen</field>
+                        <field name="PROP">Picture</field>
+                        <value name="VALUE">
+                          <block type="text" id="C4n0.:w-9KB0iFwAW,r*">
+                            <field name="TEXT"></field>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="component_method" id="Hz%;riRtb(Wuc3|hRMdH">
+            <mutation component_type="Notifier" method_name="ShowMessageDialog" is_generic="false" instance_name="Notificador"></mutation>
+            <field name="COMPONENT_SELECTOR">Notificador</field>
+            <value name="ARG0">
+              <block type="text" id=".O5K#O@sUR%B+H74^WPb">
+                <field name="TEXT">No se pudo crear la categoria</field>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="text" id="R]h]]-bqauVaYG~zt=58">
+                <field name="TEXT"></field>
+              </block>
+            </value>
+            <value name="ARG2">
+              <block type="text" id="+Pb^;XWN/vBK!w41}A!u">
+                <field name="TEXT">OK</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="%t+6b_eNfHFmBUg{])5T" x="-530" y="690">
+    <mutation component_type="Button" is_generic="false" instance_name="BotonCancelar" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR">BotonCancelar</field>
+    <statement name="DO">
+      <block type="component_set_get" id="zpAORp|*(T),8+9hmG]]">
+        <mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="CampoNombre"></mutation>
+        <field name="COMPONENT_SELECTOR">CampoNombre</field>
+        <field name="PROP">Text</field>
+        <value name="VALUE">
+          <block type="text" id="+n4{]:kl3G;A%U|Js.jc">
+            <field name="TEXT"></field>
+          </block>
+        </value>
+        <next>
+          <block type="component_set_get" id="W@ZI7#NwNoZ(i]EEkYHt">
+            <mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="CampoURLImagen"></mutation>
+            <field name="COMPONENT_SELECTOR">CampoURLImagen</field>
+            <field name="PROP">Text</field>
+            <value name="VALUE">
+              <block type="text" id="wp@PFy6wnT0bO%d]`Yq=">
+                <field name="TEXT"></field>
+              </block>
+            </value>
+            <next>
+              <block type="component_set_get" id="jk!d+5jvfoco%rq-/eS!">
+                <mutation component_type="Image" set_or_get="set" property_name="Picture" is_generic="false" instance_name="Imagen"></mutation>
+                <field name="COMPONENT_SELECTOR">Imagen</field>
+                <field name="PROP">Picture</field>
+                <value name="VALUE">
+                  <block type="text" id="Kkg%q92RHcVDTM;NP:]+">
+                    <field name="TEXT"></field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <yacodeblocks ya-version="247" language-version="34"></yacodeblocks>
+</xml>

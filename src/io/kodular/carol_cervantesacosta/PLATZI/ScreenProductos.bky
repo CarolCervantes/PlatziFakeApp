@@ -1,0 +1,204 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="component_event" id="UiC.^d9DClH/O4NOkl?_" x="-1470" y="-710">
+    <mutation component_type="Web" is_generic="false" instance_name="Web1" event_name="GotText"></mutation>
+    <field name="COMPONENT_SELECTOR">Web1</field>
+    <statement name="DO">
+      <block type="controls_if" id="=^bI60HlSd4=*BXnRU{C">
+        <value name="IF0">
+          <block type="math_compare" id="R9zXh7u98mB#!w-o/]W+">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="lexical_variable_get" id="hf_pyZ548nvCEXZ[q*#P">
+                <mutation>
+                  <eventparam name="responseCode"></eventparam>
+                </mutation>
+                <field name="VAR">responseCode</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="math_number" id="kk3DhaYEo9l:6.K?rdpp">
+                <field name="NUM">200</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="lexical_variable_set" id="o#*iz^LPS|$|m#DHnXeI">
+            <field name="VAR">global ListaProductos</field>
+            <value name="VALUE">
+              <block type="component_method" id="GDw8hzp$Dj:y#KoH]`x@">
+                <mutation component_type="Web" method_name="JsonTextDecode" is_generic="false" instance_name="Web1"></mutation>
+                <field name="COMPONENT_SELECTOR">Web1</field>
+                <value name="ARG0">
+                  <block type="lexical_variable_get" id="MT_~J!VpI8Q?6%yAA:Ez">
+                    <mutation>
+                      <eventparam name="responseContent"></eventparam>
+                    </mutation>
+                    <field name="VAR">responseContent</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="component_method" id="lyme-nM~yhxK`0b~oJI0">
+                <mutation component_type="MakeroidListViewImageText" method_name="ClearList" is_generic="false" instance_name="ListaDeProductos"></mutation>
+                <field name="COMPONENT_SELECTOR">ListaDeProductos</field>
+                <next>
+                  <block type="controls_forEach" id="M#qP*Z[Pp]+`vA.));:G">
+                    <field name="VAR">item</field>
+                    <value name="LIST">
+                      <block type="lexical_variable_get" id="cwz6,Q^LV|!tIKrj6(Di">
+                        <field name="VAR">global ListaProductos</field>
+                      </block>
+                    </value>
+                    <statement name="DO">
+                      <block type="component_method" id=")0me?-*!lwXJ]$;2D192">
+                        <mutation component_type="MakeroidListViewImageText" method_name="AddItem" is_generic="false" instance_name="ListaDeProductos"></mutation>
+                        <field name="COMPONENT_SELECTOR">ListaDeProductos</field>
+                        <value name="ARG0">
+                          <block type="lists_select_item" id="PI5NQzL33|.{YKyJiIJy">
+                            <value name="LIST">
+                              <block type="dictionaries_recursive_lookup" id="}!ktnIUyy#`!U7}rreoa">
+                                <value name="KEYS">
+                                  <block type="lists_create_with" id="G61i40CZdf*m?-2--7$z">
+                                    <mutation items="1"></mutation>
+                                    <value name="ADD0">
+                                      <block type="text" id="^0^=zkMRK:jeFq}uw~E,">
+                                        <field name="TEXT">images</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="DICT">
+                                  <block type="lexical_variable_get" id="`0OU*uDlwvRZWa-pnvvN">
+                                    <field name="VAR">item</field>
+                                  </block>
+                                </value>
+                                <value name="NOTFOUND">
+                                  <block type="text" id="fvh7=gMRR%)!O0$mrHPn">
+                                    <field name="TEXT">not found</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="NUM">
+                              <block type="math_number" id="|(6N-l#oWuIoTfcqG#?@">
+                                <field name="NUM">1</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="ARG1">
+                          <block type="dictionaries_recursive_lookup" id="{+jx:$l}z`U-dE7!Gk2!">
+                            <value name="KEYS">
+                              <block type="lists_create_with" id="0W?rTsuczg8+64=McfLd">
+                                <mutation items="1"></mutation>
+                                <value name="ADD0">
+                                  <block type="text" id="k@x)+^V5FId2i6d.dw`(">
+                                    <field name="TEXT">title</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="DICT">
+                              <block type="lexical_variable_get" id="`2_JbA~/V0jjVSE,7c!+">
+                                <field name="VAR">item</field>
+                              </block>
+                            </value>
+                            <value name="NOTFOUND">
+                              <block type="text" id="nR28Xg_McU%X[Yj^Tqst">
+                                <field name="TEXT">not found</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="ARG2">
+                          <block type="text_join" id="HQJlo`8(6a~!+aF;CZ[^">
+                            <mutation items="2"></mutation>
+                            <value name="ADD0">
+                              <block type="text" id="xseH]XyqA2o3;T{{12#g">
+                                <field name="TEXT">Precio: $</field>
+                              </block>
+                            </value>
+                            <value name="ADD1">
+                              <block type="dictionaries_recursive_lookup" id="2KQFyk]F0CzAn0Vb`3H3">
+                                <value name="KEYS">
+                                  <block type="lists_create_with" id="%54pi0O|B=PrPky(bEj8">
+                                    <mutation items="1"></mutation>
+                                    <value name="ADD0">
+                                      <block type="text" id="]xk%}^s9/N%2@:g4HudX">
+                                        <field name="TEXT">price</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="DICT">
+                                  <block type="lexical_variable_get" id="+cOZWjQ}DM,t_,}YiK~@">
+                                    <field name="VAR">item</field>
+                                  </block>
+                                </value>
+                                <value name="NOTFOUND">
+                                  <block type="text" id="2Dx1w!PEB2xo;xLf4OOm">
+                                    <field name="TEXT">not found</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </statement>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="#9%-v,Y-(nuLXauj0nju" x="-590" y="-670">
+    <mutation component_type="Form" is_generic="false" instance_name="ScreenProductos" event_name="Initialize"></mutation>
+    <field name="COMPONENT_SELECTOR">ScreenProductos</field>
+    <statement name="DO">
+      <block type="component_set_get" id="Ee1qZB(l.[.#;tMg-nBb">
+        <mutation component_type="Web" set_or_get="set" property_name="Url" is_generic="false" instance_name="Web1"></mutation>
+        <field name="COMPONENT_SELECTOR">Web1</field>
+        <field name="PROP">Url</field>
+        <value name="VALUE">
+          <block type="text" id="ql{h8Hv-$ME9{q#od,5j">
+            <field name="TEXT">https://api.escuelajs.co/api/v1/products</field>
+          </block>
+        </value>
+        <next>
+          <block type="component_method" id="#b4/=B9RQC$UdpuE#dCt">
+            <mutation component_type="Web" method_name="Get" is_generic="false" instance_name="Web1"></mutation>
+            <field name="COMPONENT_SELECTOR">Web1</field>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="global_declaration" id="qiRVg]Oxw{2G#5NTtxr}" x="-590" y="-530">
+    <field name="NAME">ListaProductos</field>
+    <value name="VALUE">
+      <block type="lists_create_with" id="(gV-@?IB~754qj3X!iev">
+        <mutation items="0"></mutation>
+      </block>
+    </value>
+  </block>
+  <block type="component_event" id="RRe%)?O_wVl)l?[{A47G" x="-570" y="-450">
+    <mutation component_type="CheckBox" is_generic="false" instance_name="cambiar_a_productos" event_name="Changed"></mutation>
+    <field name="COMPONENT_SELECTOR">cambiar_a_productos</field>
+    <statement name="DO">
+      <block type="controls_openAnotherScreen" id="8sRt3M-N(vkNegj,uFU[">
+        <value name="SCREEN">
+          <block type="helpers_screen_names" id="xz7xDn004HzbZ]]_I!5x">
+            <field name="SCREEN">ScreenCrudProductos</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <yacodeblocks ya-version="247" language-version="34"></yacodeblocks>
+</xml>

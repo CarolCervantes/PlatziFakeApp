@@ -1,0 +1,593 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="component_event" id="92|#uu0X_[q%A^dNz=Wn" x="-1390" y="-330">
+    <mutation component_type="Web" is_generic="false" instance_name="ApiUserCreate" event_name="GotText"></mutation>
+    <field name="COMPONENT_SELECTOR">ApiUserCreate</field>
+    <statement name="DO">
+      <block type="component_method" id="hc.qqSs|Q8_@IS!Tl2tf">
+        <mutation component_type="Notifier" method_name="DismissSpinningProgress" is_generic="false" instance_name="Notificador"></mutation>
+        <field name="COMPONENT_SELECTOR">Notificador</field>
+        <next>
+          <block type="local_declaration_statement" id="zAkKfRP5C9nOHJ40`d/m">
+            <mutation>
+              <localname name="Respuesta"></localname>
+              <localname name="mensaje"></localname>
+            </mutation>
+            <field name="VAR0">Respuesta</field>
+            <field name="VAR1">mensaje</field>
+            <value name="DECL0">
+              <block type="component_method" id="5pwl#yTeGoYJVW:?yR~8">
+                <mutation component_type="Web" method_name="JsonTextDecode" is_generic="false" instance_name="ApiUserCreate"></mutation>
+                <field name="COMPONENT_SELECTOR">ApiUserCreate</field>
+                <value name="ARG0">
+                  <block type="lexical_variable_get" id="rs)0]2U`1l@)mlyC8D|b">
+                    <mutation>
+                      <eventparam name="responseContent"></eventparam>
+                    </mutation>
+                    <field name="VAR">responseContent</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="DECL1">
+              <block type="text" id="vm0~tF:!*[X~xTis~NY(">
+                <field name="TEXT"></field>
+              </block>
+            </value>
+            <statement name="STACK">
+              <block type="controls_if" id="=CY$v8RBhHPiM,fJdPd|">
+                <mutation elseif="1" else="1"></mutation>
+                <value name="IF0">
+                  <block type="math_compare" id="#ANLM+La8@8MfoK97}@s">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="dictionaries_lookup" id="^wnnxXCFd`TQd`ha,5%}">
+                        <value name="KEY">
+                          <block type="text" id="Hz|E~wzNsm+CoTDdZ@{f">
+                            <field name="TEXT">statusCode</field>
+                          </block>
+                        </value>
+                        <value name="DICT">
+                          <block type="lexical_variable_get" id="84BG7XifleG8?A:!aoi4">
+                            <field name="VAR">Respuesta</field>
+                          </block>
+                        </value>
+                        <value name="NOTFOUND">
+                          <block type="math_number" id="$Ede_E(*hM|QQTE30cB(">
+                            <field name="NUM">0</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="NWJYUKi#(Je3:{ZSEjG_">
+                        <field name="NUM">400</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="lexical_variable_set" id="hLa]GnS`N*96~aF3c7tT">
+                    <field name="VAR">mensaje</field>
+                    <value name="VALUE">
+                      <block type="dictionaries_lookup" id="d,:Ap`PGkiYm1`_Lp=$:">
+                        <value name="KEY">
+                          <block type="text" id="kktKhJmQT5V5dV+Zz4y%">
+                            <field name="TEXT">message</field>
+                          </block>
+                        </value>
+                        <value name="DICT">
+                          <block type="lexical_variable_get" id="Cq,LO1/%LX|/Dlg|G,:m">
+                            <field name="VAR">Respuesta</field>
+                          </block>
+                        </value>
+                        <value name="NOTFOUND">
+                          <block type="text" id="GdCSDuiNc1Y5f]T5C3ib">
+                            <field name="TEXT">Peticion errada</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="component_method" id="*g$:@BFBaW^@_]sQ(Dw)">
+                        <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notificador"></mutation>
+                        <field name="COMPONENT_SELECTOR">Notificador</field>
+                        <value name="ARG0">
+                          <block type="text_join" id="EzORh!rUy8uh/a7H#{Le">
+                            <mutation items="2"></mutation>
+                            <value name="ADD0">
+                              <block type="text" id="S;)MVNh_$U6%4K2[8i|P">
+                                <field name="TEXT">ERROR:</field>
+                              </block>
+                            </value>
+                            <value name="ADD1">
+                              <block type="controls_choose" id="gFQT[UvdwcsQhZF__}Wy">
+                                <value name="TEST">
+                                  <block type="lists_is_list" id="vCR6,)+EploSdqL+t#Bn">
+                                    <value name="ITEM">
+                                      <block type="lexical_variable_get" id="of)69w+-F5]o9lwb1q((">
+                                        <field name="VAR">mensaje</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="THENRETURN">
+                                  <block type="lists_join_with_separator" id="=j=Adn_oF_eNW9na#2?`">
+                                    <value name="SEPARATOR">
+                                      <block type="text" id="oI(?YT7l0G$v/.|Rl}|3">
+                                        <field name="TEXT"></field>
+                                      </block>
+                                    </value>
+                                    <value name="LIST">
+                                      <block type="lexical_variable_get" id="Db]_zaN66FgMAPUx4:00">
+                                        <field name="VAR">mensaje</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="ELSERETURN">
+                                  <block type="lexical_variable_get" id="fKB`#rxA(To?!f[7)FE_">
+                                    <field name="VAR">mensaje</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <value name="IF1">
+                  <block type="math_compare" id="@p79=T};[[wx]nA$Tl~e">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="dictionaries_lookup" id="jE_ZGIjvi+EX5,$o8G;{">
+                        <value name="KEY">
+                          <block type="text" id="w/=qi=U_UtvzW~9`GW,B">
+                            <field name="TEXT">statusCode</field>
+                          </block>
+                        </value>
+                        <value name="DICT">
+                          <block type="lexical_variable_get" id=",=Ds7-pErsYlpz5,$nES">
+                            <field name="VAR">Respuesta</field>
+                          </block>
+                        </value>
+                        <value name="NOTFOUND">
+                          <block type="text" id="=].@lhvcz,%yRczzv=2r">
+                            <field name="TEXT">Servicio no disponible</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id=".;k`SRRF^!LK(R3XYIdq">
+                        <field name="NUM">404</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO1">
+                  <block type="lexical_variable_set" id="~,~0[BM:Aj#bMufH`k*l">
+                    <field name="VAR">mensaje</field>
+                    <value name="VALUE">
+                      <block type="dictionaries_lookup" id="Lw~1nzE7,3N:49!30x*[">
+                        <value name="KEY">
+                          <block type="text" id="-17N;WqKc?Tp6Al[2E^9">
+                            <field name="TEXT">message</field>
+                          </block>
+                        </value>
+                        <value name="DICT">
+                          <block type="lexical_variable_get" id="*L~Wxe_qos4#.FfDLBc6">
+                            <field name="VAR">Respuesta</field>
+                          </block>
+                        </value>
+                        <value name="NOTFOUND">
+                          <block type="text" id="x+mnpN_qj)UGNDfsR#y5">
+                            <field name="TEXT">Servicio no disponible</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="component_method" id="E=u4qSYYK(z`o?;+pS4S">
+                        <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notificador"></mutation>
+                        <field name="COMPONENT_SELECTOR">Notificador</field>
+                        <value name="ARG0">
+                          <block type="lexical_variable_get" id="tQoOHvH_U|#=y]N60ciz">
+                            <field name="VAR">mensaje</field>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <statement name="ELSE">
+                  <block type="component_method" id="#Q(@Hy7}|4/.nHT=kn}=">
+                    <mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="Notificador"></mutation>
+                    <field name="COMPONENT_SELECTOR">Notificador</field>
+                    <value name="ARG0">
+                      <block type="text_join" id="dlFL28|J$_.BEY#8DQlW">
+                        <mutation items="2"></mutation>
+                        <value name="ADD0">
+                          <block type="text" id="*X|)]E|o2)gzTl_YJA2q">
+                            <field name="TEXT">Bienvenido, su ID de usuario es:</field>
+                          </block>
+                        </value>
+                        <value name="ADD1">
+                          <block type="dictionaries_lookup" id="*A9XXNiCwXVaH45vmx{`">
+                            <value name="KEY">
+                              <block type="text" id="QqtKp)D})%B`Ln98s@NK">
+                                <field name="TEXT">id</field>
+                              </block>
+                            </value>
+                            <value name="DICT">
+                              <block type="lexical_variable_get" id="A%V}rmGd.ie?%EToDkd_">
+                                <field name="VAR">Respuesta</field>
+                              </block>
+                            </value>
+                            <value name="NOTFOUND">
+                              <block type="text" id="nQUBcR?h]nXZ9zx=K7:l">
+                                <field name="TEXT">0</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="procedures_callnoreturn" id="e;EF6OL-}P)rN60zRrDA" inline="false">
+                        <mutation name="ReiniciarPantalla"></mutation>
+                        <field name="PROCNAME">ReiniciarPantalla</field>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+              </block>
+            </statement>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="jl4`nU1Oor]1OW/HkaH[" x="-470" y="-230">
+    <mutation>
+      <arg name="nombre"></arg>
+      <arg name="email"></arg>
+      <arg name="password"></arg>
+      <arg name="foto"></arg>
+    </mutation>
+    <field name="NAME">Guardar</field>
+    <field name="VAR0">nombre</field>
+    <field name="VAR1">email</field>
+    <field name="VAR2">password</field>
+    <field name="VAR3">foto</field>
+    <statement name="STACK">
+      <block type="local_declaration_statement" id=":-|v`!pCg]kTb6wc.olg">
+        <mutation>
+          <localname name="Usuario"></localname>
+        </mutation>
+        <field name="VAR0">Usuario</field>
+        <value name="DECL0">
+          <block type="text" id="5BOg5|:kK-zI1qc?Y48-">
+            <field name="TEXT"></field>
+          </block>
+        </value>
+        <statement name="STACK">
+          <block type="lexical_variable_set" id="Fyz(Q`n6SpK~?i#Oq;t{">
+            <field name="VAR">Usuario</field>
+            <value name="VALUE">
+              <block type="dictionaries_create_with" id=",F5(Qrp_Y:*Bt,{`b*tZ">
+                <mutation items="4"></mutation>
+                <value name="ADD0">
+                  <block type="pair" id="3_uG(6}pGO)0A)bVzf1K">
+                    <value name="KEY">
+                      <block type="text" id="As0uFwsXgK?Q(YF#x?Fe">
+                        <field name="TEXT">name</field>
+                      </block>
+                    </value>
+                    <value name="VALUE">
+                      <block type="lexical_variable_get" id="YkgJ+iutu.;CH;(jN5{V">
+                        <field name="VAR">nombre</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="ADD1">
+                  <block type="pair" id="PaHuS@5~]C|#-.tyac2L">
+                    <value name="KEY">
+                      <block type="text" id="g(h3]$CLmCY7A(7{#cjT">
+                        <field name="TEXT">email</field>
+                      </block>
+                    </value>
+                    <value name="VALUE">
+                      <block type="lexical_variable_get" id="$O_c){_spfEWEsliFP3^">
+                        <field name="VAR">email</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="ADD2">
+                  <block type="pair" id="RI%3KwYx9DR$=|,3ZqhR">
+                    <value name="KEY">
+                      <block type="text" id="Ej^c8(mk2zzXF3n{MT@F">
+                        <field name="TEXT">password</field>
+                      </block>
+                    </value>
+                    <value name="VALUE">
+                      <block type="lexical_variable_get" id="EzbVU-,g_4t)e2:mY1UT">
+                        <field name="VAR">password</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="ADD3">
+                  <block type="pair" id="xz4U|Ms0G4Dq=IlD:=LQ">
+                    <value name="KEY">
+                      <block type="text" id=";g{uxE3x0RSqlL`Rs?V;">
+                        <field name="TEXT">avatar</field>
+                      </block>
+                    </value>
+                    <value name="VALUE">
+                      <block type="lexical_variable_get" id="5mR^mo]w,DZPJX0;NLOx">
+                        <field name="VAR">foto</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="component_method" id="%dPUG4k?6_[08!*j5xKQ">
+                <mutation component_type="Notifier" method_name="ShowSpinningProgress" is_generic="false" instance_name="Notificador"></mutation>
+                <field name="COMPONENT_SELECTOR">Notificador</field>
+                <value name="ARG0">
+                  <block type="text" id="3]Gb+NB.3l._:|pc{g.V">
+                    <field name="TEXT"></field>
+                  </block>
+                </value>
+                <value name="ARG1">
+                  <block type="text" id="Yp3y;V`:HgB`XdHuG3]q">
+                    <field name="TEXT"></field>
+                  </block>
+                </value>
+                <value name="ARG2">
+                  <block type="logic_false" id="?r#-i(tLgY#9mjNC=Z2;">
+                    <field name="BOOL">FALSE</field>
+                  </block>
+                </value>
+                <value name="ARG3">
+                  <block type="text" id="KwTnfOq@yty4!AE+8(Ag">
+                    <field name="TEXT"></field>
+                  </block>
+                </value>
+                <next>
+                  <block type="component_set_get" id="fxX/CYFj.vU3@b]yZW/c">
+                    <mutation component_type="Web" set_or_get="set" property_name="Url" is_generic="false" instance_name="ApiUserCreate"></mutation>
+                    <field name="COMPONENT_SELECTOR">ApiUserCreate</field>
+                    <field name="PROP">Url</field>
+                    <value name="VALUE">
+                      <block type="text" id="-zQ;heV_1YBs94BI*)=S">
+                        <field name="TEXT">https://api.escuelajs.co/api/v1/users/</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="component_set_get" id="7xt6u4HXPtJ.TM{{K=h@">
+                        <mutation component_type="Web" set_or_get="set" property_name="RequestHeaders" is_generic="false" instance_name="ApiUserCreate"></mutation>
+                        <field name="COMPONENT_SELECTOR">ApiUserCreate</field>
+                        <field name="PROP">RequestHeaders</field>
+                        <value name="VALUE">
+                          <block type="dictionaries_create_with" id="F6@vuziWuX:hM)Qk({.k">
+                            <mutation items="2"></mutation>
+                            <value name="ADD0">
+                              <block type="pair" id="=);,1qFW,%XXEbO}1^@7">
+                                <value name="KEY">
+                                  <block type="text" id="w/AdVV?2h:LW/q-.ic@(">
+                                    <field name="TEXT">Content-Type</field>
+                                  </block>
+                                </value>
+                                <value name="VALUE">
+                                  <block type="text" id="rnOFcT_FEP/ogn2$nG@F">
+                                    <field name="TEXT">application/json</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="ADD1">
+                              <block type="pair" id="e}x{VjS)pO%imjt7C6`0">
+                                <value name="KEY">
+                                  <block type="text" id="K!yb[2/-1xJ:oKdWsi)u">
+                                    <field name="TEXT">Accept</field>
+                                  </block>
+                                </value>
+                                <value name="VALUE">
+                                  <block type="text" id="qWPK|rqZ=L,;sk@g}B2E">
+                                    <field name="TEXT">application/json</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="component_method" id="uKq(LTn-;cQSoSgKH|80">
+                            <mutation component_type="Web" method_name="PostText" is_generic="false" instance_name="ApiUserCreate"></mutation>
+                            <field name="COMPONENT_SELECTOR">ApiUserCreate</field>
+                            <value name="ARG0">
+                              <block type="lexical_variable_get" id="G7j|!mb5NH3j_:$Pi[NP">
+                                <field name="VAR">Usuario</field>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="Oc.qlTFzip]z4H^Xg;=d" x="-450" y="390">
+    <field name="NAME">ReiniciarPantalla</field>
+    <statement name="STACK">
+      <block type="component_set_get" id="|TRBjP[+~Cd`}[+Sm++o">
+        <mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="CampoNombre"></mutation>
+        <field name="COMPONENT_SELECTOR">CampoNombre</field>
+        <field name="PROP">Text</field>
+        <value name="VALUE">
+          <block type="text" id="BaVH8)hOWOj#(;!mXvHi">
+            <field name="TEXT"></field>
+          </block>
+        </value>
+        <next>
+          <block type="component_set_get" id="v0yPvB.^)V+0R{s3jYug">
+            <mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="CampoEmail"></mutation>
+            <field name="COMPONENT_SELECTOR">CampoEmail</field>
+            <field name="PROP">Text</field>
+            <value name="VALUE">
+              <block type="text" id="Lj}I!xKZxSWfMpdq=x^2">
+                <field name="TEXT"></field>
+              </block>
+            </value>
+            <next>
+              <block type="component_set_get" id="evE:Rqf5Wb*IG/KLOj$~">
+                <mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="CampoPassword1"></mutation>
+                <field name="COMPONENT_SELECTOR">CampoPassword1</field>
+                <field name="PROP">Text</field>
+                <value name="VALUE">
+                  <block type="text" id="uODu.N6gH5$OU{K5$jtA">
+                    <field name="TEXT"></field>
+                  </block>
+                </value>
+                <next>
+                  <block type="component_set_get" id="uNw4FVI~U$*cNtV4f|AH">
+                    <mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="CampoPassword2"></mutation>
+                    <field name="COMPONENT_SELECTOR">CampoPassword2</field>
+                    <field name="PROP">Text</field>
+                    <value name="VALUE">
+                      <block type="text" id="V35`_Z:B@Mz^yl|-87($">
+                        <field name="TEXT"></field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="component_set_get" id="NclkER;aJR]dJ,*=Fxnr">
+                        <mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="CampoURLFoto"></mutation>
+                        <field name="COMPONENT_SELECTOR">CampoURLFoto</field>
+                        <field name="PROP">Text</field>
+                        <value name="VALUE">
+                          <block type="text" id="D^*r@k{f*8#i]]y~D33g">
+                            <field name="TEXT"></field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="component_set_get" id="2/JIUhxKPBIw/K74J;B^">
+                            <mutation component_type="Image" set_or_get="set" property_name="Picture" is_generic="false" instance_name="Imagen1"></mutation>
+                            <field name="COMPONENT_SELECTOR">Imagen1</field>
+                            <field name="PROP">Picture</field>
+                            <value name="VALUE">
+                              <block type="helpers_assets" id="ng+`^WWr%i2u`g,nv}38">
+                                <field name="ASSET">PERFIL.png</field>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="=jb7]bcmRg;Y7J:6,P2p" x="-470" y="650">
+    <mutation component_type="Label" is_generic="false" instance_name="EtiquetaVer" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR">EtiquetaVer</field>
+    <statement name="DO">
+      <block type="component_set_get" id="Hwuo%bifDjNAOM{5l_D2">
+        <mutation component_type="Image" set_or_get="set" property_name="Picture" is_generic="false" instance_name="Imagen1"></mutation>
+        <field name="COMPONENT_SELECTOR">Imagen1</field>
+        <field name="PROP">Picture</field>
+        <value name="VALUE">
+          <block type="component_set_get" id="Tn16Aq$ZpPyi;$gg4H]$">
+            <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="CampoURLFoto"></mutation>
+            <field name="COMPONENT_SELECTOR">CampoURLFoto</field>
+            <field name="PROP">Text</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="1ql9/kI2X0RV-_e,;Jg)" x="-470" y="790">
+    <mutation component_type="Button" is_generic="false" instance_name="BotonGuardar" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR">BotonGuardar</field>
+    <statement name="DO">
+      <block type="procedures_callnoreturn" id="$Fz6:9NjI9[W}nw7Gn-O" inline="false">
+        <mutation name="Guardar">
+          <arg name="nombre"></arg>
+          <arg name="email"></arg>
+          <arg name="password"></arg>
+          <arg name="foto"></arg>
+        </mutation>
+        <field name="PROCNAME">Guardar</field>
+        <value name="ARG0">
+          <block type="component_set_get" id="udy6b%X2E.kUfsirUBY+">
+            <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="CampoNombre"></mutation>
+            <field name="COMPONENT_SELECTOR">CampoNombre</field>
+            <field name="PROP">Text</field>
+          </block>
+        </value>
+        <value name="ARG1">
+          <block type="component_set_get" id="0NJW!^/n2B!4P}y34-eU">
+            <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="CampoEmail"></mutation>
+            <field name="COMPONENT_SELECTOR">CampoEmail</field>
+            <field name="PROP">Text</field>
+          </block>
+        </value>
+        <value name="ARG2">
+          <block type="component_set_get" id=")PxL1mcqoj5yrZ4S~SfM">
+            <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="CampoPassword1"></mutation>
+            <field name="COMPONENT_SELECTOR">CampoPassword1</field>
+            <field name="PROP">Text</field>
+          </block>
+        </value>
+        <value name="ARG3">
+          <block type="component_set_get" id="52V3=#c4EV(((=*uGV2;">
+            <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="CampoURLFoto"></mutation>
+            <field name="COMPONENT_SELECTOR">CampoURLFoto</field>
+            <field name="PROP">Text</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="9ZsgH0P7!hns*(SDc(uB" x="-470" y="1010">
+    <mutation component_type="Button" is_generic="false" instance_name="BotonCancelar" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR">BotonCancelar</field>
+    <statement name="DO">
+      <block type="procedures_callnoreturn" id="r.kf!1F)_)hNsmE2Puk-" inline="false">
+        <mutation name="ReiniciarPantalla"></mutation>
+        <field name="PROCNAME">ReiniciarPantalla</field>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="qN[wODQ_:8F~s$N:11,{" x="-470" y="1090">
+    <mutation component_type="CheckBox" is_generic="false" instance_name="CasillaDeVerificacion" event_name="Changed"></mutation>
+    <field name="COMPONENT_SELECTOR">CasillaDeVerificacion</field>
+    <statement name="DO">
+      <block type="controls_openAnotherScreen" id="%r}e,auca^b62zz.oxEQ">
+        <value name="SCREEN">
+          <block type="helpers_screen_names" id="A:`CCh]hQWnI8Xkdx!C(">
+            <field name="SCREEN">Screen1</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <yacodeblocks ya-version="247" language-version="34"></yacodeblocks>
+</xml>
